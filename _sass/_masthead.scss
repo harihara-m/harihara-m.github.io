@@ -112,7 +112,8 @@
   font-weight: 400;
   white-space: nowrap;
 
-  @media screen and (min-width: $sidebar-screen-min-width) {
+  /* shown only where it leaves room for the whole menu */
+  @media screen and (min-width: 1200px) {
     display: block;
   }
 }

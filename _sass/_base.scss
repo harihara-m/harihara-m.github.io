@@ -10,13 +10,17 @@ html {
 body {
   margin: 0;
   padding: $masthead-height 0 0;
-  padding-bottom: 9em;
+  padding-bottom: 9em; /* room for the footer; less is needed once the script measures it */
   color: $text-color;
   background-color: $background-color;
   font-family: $global-font-family;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  .js & {
+    padding-bottom: 2.5em;
+  }
 
   &.overflow--hidden {
     /* when primary navigation is visible, the content in the background won't scroll */

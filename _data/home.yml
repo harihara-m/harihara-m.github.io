@@ -1,0 +1,41 @@
+# Experience, education and skills on the home page. The full version of all
+# of this is in _pages/cv.md. text and note are Markdown.
+
+experience:
+  - role: Summer Research Intern, Plasma Fusion team
+    org: IBM Research Ireland, Dublin
+    dates: Summer 2026
+    text: "Derived and implemented a weak-form Grad-Shafranov loss for [TokaMind](/project/tokamind), a multi-modal transformer for tokamak plasma dynamics, and designed the physics-aware metrics used to score it. Co-first author of the resulting NeurIPS 2026 workshop paper. The code is open source."
+  - role: Graduate Research Assistant
+    org: University of Notre Dame
+    dates: June 2025–present
+    text: "Developing [structure-preserving neural network solvers](/project/project-3) for partial differential equations in PyTorch with Dr. Zhiliang Xu. Built classical solvers for the Cahn-Hilliard equation to benchmark them."
+  - role: Teaching Assistant
+    org: University of Notre Dame
+    dates: August 2024–present
+    text: "Supported nine undergraduate and graduate [courses](/teaching/), including scientific programming, numerical analysis, and probability and statistics for data science. Led a tutorial section in fall 2026."
+
+education:
+  - degree: PhD, Applied and Computational Mathematics
+    org: University of Notre Dame
+    dates: 2024–present
+    note: "Expected graduation May 2029. Advisor: [Dr. Zhiliang Xu](https://acms.nd.edu/people/zhiliang-xu/). GPA 4.0/4.0"
+  - degree: MSc, Applied and Computational Mathematics and Statistics
+    org: University of Notre Dame
+    dates: 2024–2026
+    note: "GPA 4.0/4.0"
+  - degree: MSc, Mathematics
+    org: IISER Thiruvananthapuram, India
+    dates: 2022–2024
+  - degree: BSc, Mathematics
+    org: M. P. C. Autonomous College, Odisha, India
+    dates: 2019–2022
+    note: Valedictorian
+
+skills:
+  - name: Scientific machine learning
+    text: "Physics-informed and structure-preserving neural networks, neural PDE solvers, multi-modal transformers"
+  - name: Numerical methods
+    text: "Finite element, finite volume and finite difference methods, energy-stable schemes, computational fluid dynamics"
+  - name: Software
+    text: "Python (PyTorch, NumPy, SciPy, Pandas), MATLAB, NGSolve, SimVascular, Git, Linux, GPU clusters (LSF, Slurm)"

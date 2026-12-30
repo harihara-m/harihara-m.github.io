@@ -1,0 +1,348 @@
+/* ==========================================================================
+   PROJECT PAGES (_layouts/project.html)
+
+   Title, summary and links on the left with the facts beside them; below,
+   text in a readable column and figures across the full width.
+   ========================================================================== */
+
+.project__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+
+  @include breakpoint($medium-wide) {
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    column-gap: 4rem;
+  }
+}
+
+.project__kicker {
+  margin: 0 0 0.6rem;
+  color: $muted-text-color;
+  font-size: 0.9375rem;
+
+  a {
+    color: inherit;
+    text-decoration-color: $link-underline-color;
+
+    &:hover {
+      color: $link-color-hover;
+    }
+  }
+}
+
+.project__title {
+  margin: 0 0 1rem;
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+.project__summary {
+  margin: 0 0 1.75rem;
+  font-size: 1.1875rem;
+  line-height: 1.6;
+}
+
+.project__facts {
+  align-self: start;
+  margin: 0;
+  padding-top: 1.1rem;
+  border-top: 3px solid var(--rule-color);
+
+  div + div {
+    margin-top: 0.8rem;
+  }
+
+  dt {
+    color: $muted-text-color;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  dd {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  a {
+    text-decoration-color: $link-underline-color;
+
+    &:hover {
+      color: $link-color-hover;
+    }
+  }
+
+  @media screen and (max-width: 899px) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: 1rem 1.5rem;
+
+    div + div {
+      margin-top: 0;
+    }
+  }
+}
+
+.project__body {
+  margin-top: 2.75rem;
+
+  > * {
+    max-width: $content-max-width;
+  }
+
+  > .fig,
+  > .table-scroll {
+    max-width: none;
+  }
+
+  h2 {
+    margin-top: 2.5em;
+    padding-bottom: 0;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    border-bottom: 0;
+  }
+
+  h3 {
+    margin-top: 2em;
+    font-size: 1.125rem;
+  }
+
+  > :first-child {
+    margin-top: 0;
+  }
+}
+
+.project__more {
+  margin-top: 5rem;
+}
+
+/* long formulas scroll instead of widening the page */
+.project__body mjx-container[display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+
+/*
+   Controls of the two viewers below: play button and slider
+   ========================================================================== */
+
+.viewer__controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.viewer__play {
+  flex: 0 0 auto;
+  min-width: 5.25rem;
+  padding: 0.6rem 1rem;
+  color: $stage-color;
+  font: 600 0.9rem/1.3 $global-font-family;
+  background-color: $stage-text-color;
+  border: 0;
+  border-radius: $border-radius;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #fff;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #7ea6f8;
+    outline-offset: 2px;
+  }
+}
+
+.viewer__time {
+  flex: 1 1 auto;
+  min-width: 0;
+
+  input {
+    display: block;
+    width: 100%;
+    height: 1.5rem;
+    margin: 0;
+    accent-color: #7ea6f8;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid #7ea6f8;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.no-js .viewer__controls {
+  display: none;
+}
+
+@media print {
+  .viewer__controls {
+    display: none;
+  }
+}
+
+
+/*
+   Transport viewer (_includes/transport-viewer.html)
+
+   Each image is a strip of five frames. The tile shows one of them; without
+   JavaScript, and on paper, the whole strip is shown.
+   ========================================================================== */
+
+.transport__tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+
+  @include breakpoint($medium-wide) {
+    gap: 1.25rem;
+  }
+}
+
+.transport__tile {
+  text-align: center;
+}
+
+.transport__frame {
+  aspect-ratio: 1;
+  overflow: hidden;
+  margin-bottom: 0.6rem;
+  background-color: #440154;
+  border-radius: $border-radius;
+
+  img {
+    width: 500%;
+    max-width: none;
+    height: 100%;
+  }
+}
+
+.transport__ticks {
+  display: flex;
+  justify-content: space-between;
+  /* half the width of the slider's thumb, so labels sit under its stops */
+  padding: 0 0.5rem;
+  color: $stage-muted-color;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+
+  span {
+    display: flex;
+    justify-content: center;
+    width: 0;
+    white-space: nowrap;
+  }
+
+  .is-current {
+    color: $stage-text-color;
+    font-weight: 600;
+  }
+}
+
+@mixin transport-strips {
+  .transport__tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .transport__frame {
+    aspect-ratio: auto;
+
+    img {
+      width: 100%;
+      height: auto;
+      transform: none !important;
+    }
+  }
+}
+
+.no-js {
+  @include transport-strips;
+}
+
+@media print {
+  @include transport-strips;
+}
+
+
+/*
+   Training video (_includes/training-viewer.html)
+
+   The video has an empty strip above each row of plots (72 of 976 pixels);
+   the row labels sit in those strips.
+   ========================================================================== */
+
+.training {
+  max-width: 40rem;
+  margin: 0 auto;
+
+  /* labels, video and controls fit on a small laptop screen */
+  @media (max-height: 760px) {
+    max-width: 30rem;
+  }
+}
+
+.training__columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 0.75rem;
+
+  .panel__title {
+    font-size: clamp(0.8125rem, 3.8vw, 0.9375rem);
+  }
+
+  /* the surfaces sit right of the middle of each panel */
+  @include breakpoint($small) {
+    .panel {
+      padding-left: 14%;
+    }
+  }
+}
+
+.training__screen {
+  position: relative;
+  overflow: hidden;
+  background-color: #0b0f17;
+  border-radius: $border-radius;
+
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.training__row {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  height: 7.4%;
+  padding: 0 0.6rem;
+  color: $stage-muted-color;
+  font-size: 0.8125rem;
+  line-height: 1;
+  pointer-events: none;
+
+  & + & {
+    top: 50%;
+  }
+}
+
+.training__epoch {
+  display: block;
+  color: $stage-text-color;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}

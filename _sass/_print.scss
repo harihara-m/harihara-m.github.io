@@ -2,6 +2,49 @@
    PRINT STYLES
    ========================================================================== */
 
+/* shown on paper only, e.g. the name at the top of the CV */
+.print-only {
+  display: none;
+}
+
+@media print {
+  /* paper is white, whatever the theme */
+  :root,
+  :root[data-theme="dark"],
+  :root:not([data-theme="light"]) {
+    @include light-theme;
+    font-size: 13px;
+  }
+
+  /* the footer is hidden, so it needs no room */
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .print-only {
+    display: block;
+  }
+
+  /* keep headings and dates with the text below them */
+  h2,
+  h3,
+  .cv-date {
+    break-after: avoid;
+  }
+
+  .cv > ul > li > ul {
+    break-before: avoid;
+  }
+
+  .pub,
+  .entry,
+  .fig,
+  .table-scroll {
+    break-inside: avoid;
+  }
+}
+
 /*
    Hide the following elements on print
    ========================================================================== */
@@ -13,6 +56,12 @@
   .page__related,
   .ads,
   .page__footer {
+    display: none;
+  }
+
+  .actions,
+  .archive .jump,
+  .project__more {
     display: none;
   }
 }

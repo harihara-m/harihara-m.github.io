@@ -1,16 +1,22 @@
 ---
-title: "Differential Equations"
+title: "Scalar conservation laws and traffic flow"
 collection: project
 type: "Project"
 permalink: /project/project-1
-venue: "National Institute of Science Education and Research (NISER), Bhubaneswar"
-date: 01-06-2023
-location: "Bhubaneswar, India"
+date: 2023-06-01
+kicker: "Summer research internship, NISER Bhubaneswar"
+summary: "A study of scalar conservation laws and how they model traffic: weak solutions, shocks and the entropy conditions that select the physical solution."
+facts:
+  - label: Role
+    value: Summer research intern
+  - label: Guide
+    value: Dr. Anupam Pal Choudhury
+  - label: Where
+    value: School of Mathematics, NISER Bhubaneswar, India
+  - label: When
+    value: Summer 2023
 ---
 
-- Guide: Dr. Anupam Pal Choudhury, School of Mathematics, NISER Bhubaneswar, India
-About the project: This work was done during my Summer Research Intern position at NISER Bhubaneswar.
-- In this project, I studied scalar conservation laws and how they model physical phenomena
-  with a particular emphasis on traffic dynamics.
-- I learned about weak (or integral) solutions, Rankine-Hugoniot condition, and entropy
-  conditions.
+I studied scalar conservation laws and how they model physical phenomena, with an emphasis on traffic dynamics. The density of cars on a road is conserved, and a smooth initial profile can develop a shock in finite time.
+
+The project covered weak (integral) solutions, the Rankine-Hugoniot condition for the speed of a shock, and entropy conditions.

@@ -2,16 +2,38 @@
 layout: default
 ---
 
+{% comment %}
+  The introduction is _pages/about.md. Everything below it comes from data:
+  cards from _project/ (featured: 1 is the large one), experience, education
+  and skills from _data/home.yml, papers from _data/publications.yml, awards
+  from _data/awards.yml and news from _data/news.yml.
+{% endcomment %}
 {% include base_path %}
 
 <div id="main" role="main">
   <div class="home">
-    <article class="home__main page__content" itemscope itemtype="http://schema.org/CreativeWork">
-      {% if page.title %}<h1 class="page__title" itemprop="headline">{{ page.title }}</h1>{% endif %}
-      {{ content }}
+    <article class="home__main page__content">
+      <h1 class="home__headline">{{ page.headline | default: page.title }}</h1>
+
+      <div class="home__intro">
+        {{ content }}
+      </div>
+
+      <div class="actions">
+        <a class="btn" href="{{ base_path }}/files/Resume.pdf">Résumé (PDF)</a>
+        <a class="btn btn--inverse" href="mailto:{{ site.author.email }}">Email me</a>
+        <a class="btn btn--inverse" href="{{ base_path }}/cv/">Full CV</a>
+      </div>
+
+      {% if page.interests %}
+      <p class="home__label" id="interests">Research interests</p>
+      <ul class="chips" aria-labelledby="interests">
+        {% for interest in page.interests %}<li>{{ interest }}</li>{% endfor %}
+      </ul>
+      {% endif %}
     </article>
 
-    <aside class="home__profile">
+    <aside class="home__profile" aria-label="Profile and contact">
       {% include author-profile.html %}
     </aside>
 
@@ -24,5 +46,108 @@ layout: default
       {% endfor %}
     </aside>
     {% endif %}
+  </div>
+
+  {% assign featured = site.project | where_exp: "item", "item.featured" | sort: "featured" %}
+  <section class="home-section" aria-labelledby="work">
+    <div class="home-section__head">
+      <h2 id="work">Selected work</h2>
+      <a href="{{ base_path }}/project/">All projects</a>
+    </div>
+    <div class="work">
+      {% for project in featured %}
+        {% include work-card.html project=project lead=forloop.first %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <div class="home-columns">
+    <section class="home-section" aria-labelledby="experience">
+      <div class="home-section__head">
+        <h2 id="experience">Experience</h2>
+        <a href="{{ base_path }}/cv/">Full CV</a>
+      </div>
+      <ul class="entries">
+        {% for item in site.data.home.experience %}
+        <li class="entry">
+          <h3 class="entry__title">{{ item.role }}</h3>
+          <p class="entry__meta">{{ item.org }}&nbsp;&middot; <span class="nowrap">{{ item.dates }}</span></p>
+          <div class="entry__text">{{ item.text | markdownify }}</div>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="home-section" aria-labelledby="education">
+      <div class="home-section__head">
+        <h2 id="education">Education</h2>
+      </div>
+      <ul class="entries">
+        {% for item in site.data.home.education %}
+        <li class="entry">
+          <h3 class="entry__title">{{ item.degree }}</h3>
+          <p class="entry__meta">{{ item.org }}&nbsp;&middot; <span class="nowrap">{{ item.dates }}</span></p>
+          {% if item.note %}<div class="entry__text">{{ item.note | markdownify }}</div>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+
+  <section class="home-section" aria-labelledby="skills">
+    <div class="home-section__head">
+      <h2 id="skills">Skills</h2>
+    </div>
+    <dl class="skills">
+      {% for group in site.data.home.skills %}
+      <div>
+        <dt>{{ group.name }}</dt>
+        <dd>{{ group.text }}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+  </section>
+
+  <div class="home-columns">
+    <div>
+    <section class="home-section" aria-labelledby="publications">
+      <div class="home-section__head">
+        <h2 id="publications">Publications</h2>
+        <a href="{{ site.author.googlescholar }}">Google Scholar</a>
+      </div>
+      <ul class="pubs">
+        {% for item in site.data.publications %}
+          {% include publication.html pub=item %}
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="home-section" aria-labelledby="awards">
+      <div class="home-section__head">
+        <h2 id="awards">Awards</h2>
+        <a href="{{ base_path }}/cv/#fellowships-and-awards">All awards</a>
+      </div>
+      <ul class="entries entries--dated">
+        {% for item in site.data.awards %}{% if item.home %}
+        <li><span class="entry__meta">{{ item.year }}</span> <span>{{ item.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span></li>
+        {% endif %}{% endfor %}
+      </ul>
+    </section>
+    </div>
+
+    <section class="home-section" aria-labelledby="news">
+      <div class="home-section__head">
+        <h2 id="news">News</h2>
+        <a href="{{ base_path }}/talks/">All talks</a>
+      </div>
+      <ul class="news">
+        {% for item in site.data.news %}
+        <li>
+          <p class="news__date">{{ item.date }}</p>
+          {{ item.text | markdownify }}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
   </div>
 </div>

@@ -3,10 +3,22 @@ layout: archive
 title: "Teaching"
 permalink: /teaching/
 author_profile: true
+description: "Courses Harihara Maharna has supported as a teaching assistant at the University of Notre Dame."
 ---
 
 {% include base_path %}
 
-{% for post in site.teaching reversed %}
-{% include archive-single.html %}
+<p>I have been a teaching assistant at the University of Notre Dame since August 2024. I hold office hours, grade and lecture when needed. In fall 2026 I also led a tutorial section.</p>
+
+{% assign terms = site.teaching | sort: "date" | reverse | group_by: "term" %}
+{% for term in terms %}
+<h2>{{ term.name }}</h2>
+<ul class="entries">
+  {% for course in term.items %}
+  <li class="entry">
+    <h3 class="entry__title"><a href="{{ base_path }}{{ course.url }}">{{ course.title }}</a></h3>
+    <p class="entry__meta">{{ course.type }} &middot; {{ course.venue | remove: "University of Notre Dame, " }}</p>
+  </li>
+  {% endfor %}
+</ul>
 {% endfor %}

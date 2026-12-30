@@ -1,0 +1,50 @@
+# Publications and manuscripts. Shown on the home page, on /publications/ and
+# on /cv/, in the order used here.
+#
+# authors, venue and note are Markdown. Put your own name in **bold**.
+# group is the heading on /publications/: journal, workshop or preparation.
+# links is a list of label and url; award and note are optional.
+
+- title: "Toward a Physics-Aware TokaMind: Learning Governing Laws of Magnetohydrodynamic Equilibrium"
+  authors: "R. H. Ordonez-Hurtado\\*, **H. Maharna**\\*, S. Pamela, M. Zayats, S. Jackson, A. Agnello, A. Pascale, and T. Boschi"
+  note: "\\* Equal contribution"
+  venue: "*NeurIPS 2026 Workshop on Physical Understanding for Decision-Making*, 2026 (poster)"
+  group: workshop
+  links:
+    - label: Paper
+      url: https://openreview.net/forum?id=balvJba99q
+    - label: Code
+      url: https://github.com/UKAEA-IBM-STFC-Fusion-FMs/tokamind/tree/dev/grad_shafranov
+    - label: Project page
+      url: /project/tokamind
+
+- title: "Hemodynamic Predictors of Abdominal Aortic Aneurysm Rupture Risk"
+  authors: "**H. Maharna**"
+  venue: "*Journal of Data and Societal Endeavors*, vol. 1, pp. 14–18, 2026"
+  award: Best Figure Award
+  group: journal
+  links:
+    - label: Journal
+      url: https://sites.nd.edu/dsejournal/research-articles/
+    - label: Project page
+      url: /project/class_project-1
+
+- title: "An asymptotic preserving and energy stable scheme for the Euler system with congestion constraint"
+  authors: "K. R. Arun, A. Krishnamurthy, and **H. Maharna**"
+  venue: "*Applied Mathematics and Computation*, 495:129306, 2025"
+  group: journal
+  links:
+    - label: Journal
+      url: https://doi.org/10.1016/j.amc.2025.129306
+    - label: arXiv
+      url: https://arxiv.org/abs/2406.14168
+    - label: Project page
+      url: /project/project-2
+
+- title: "A Variational Neural Lagrangian Method for Generalized Diffusion via Displacement Parametrization"
+  authors: "**H. Maharna**, Y. Wang, and Z. Xu"
+  venue: "Manuscript in preparation"
+  group: preparation
+  links:
+    - label: Project page
+      url: /project/project-3

@@ -12,9 +12,9 @@
   </p>
   <p class="page__meta">
     {% if talk.location %}{{ talk.location }} &middot; {% endif %}
-    <time datetime="{{ talk.date | date: '%Y-%m-%d' }}">{% if talk.event_dates %}{{ talk.event_dates }}{% else %}{{ talk.date | date: '%B %-d, %Y' }}{% endif %}</time>
+    <time class="nowrap" datetime="{{ talk.date | date: '%Y-%m-%d' }}">{% if talk.event_dates %}{{ talk.event_dates }}{% else %}{{ talk.date | date: '%B %-d, %Y' }}{% endif %}</time>
   </p>
   {% if talk.award %}
-  <p class="talk__award"><i class="fas fa-award" aria-hidden="true"></i> {{ talk.award }}</p>
+  <p class="talk__award"><i class="fas fa-award" aria-hidden="true"></i> {{ talk.award | smartify }}</p>
   {% endif %}
 </div>

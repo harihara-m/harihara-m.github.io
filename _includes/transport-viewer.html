@@ -1,0 +1,98 @@
+{% comment %}
+  Computed densities of three Fokker-Planck runs at five saved times. Each
+  image is a strip of five frames (t = 0, 0.1, 0.25, 0.5 and 1); the slider
+  picks the frame. It plays once when it scrolls into view, unless the
+  visitor asks for reduced motion. Styles are in _sass/_project.scss.
+{% endcomment %}
+{% include base_path %}
+<figure class="fig" id="transport">
+  <div class="fig__stage">
+    <div class="transport__tiles">
+      <div class="transport__tile">
+        <div class="transport__frame"><img src="{{ base_path }}/images/projects/vnlm/transport-gaussians.webp" width="1300" height="260" alt="A Gaussian density splits and settles into eight separate Gaussians on a ring. Frames at t = 0, 0.1, 0.25, 0.5 and 1."></div>
+        <span class="panel__title">Eight Gaussians</span>
+      </div>
+      <div class="transport__tile">
+        <div class="transport__frame"><img src="{{ base_path }}/images/projects/vnlm/transport-circles.webp" width="1300" height="260" alt="A Gaussian density becomes two concentric rings. Frames at t = 0, 0.1, 0.25, 0.5 and 1."></div>
+        <span class="panel__title">Two circles</span>
+      </div>
+      <div class="transport__tile">
+        <div class="transport__frame"><img src="{{ base_path }}/images/projects/vnlm/transport-moons.webp" width="1300" height="260" alt="A tilted Gaussian density becomes two interleaved crescents. Frames at t = 0, 0.1, 0.25, 0.5 and 1."></div>
+        <span class="panel__title">Two moons</span>
+      </div>
+    </div>
+    <div class="viewer__controls">
+      <button type="button" class="viewer__play">Play</button>
+      <div class="viewer__time">
+        <input type="range" min="0" max="4" step="1" value="0" aria-label="Time of the frame shown" aria-valuetext="t = 0">
+        <div class="transport__ticks" aria-hidden="true"><span>t = 0</span><span>0.1</span><span>0.25</span><span>0.5</span><span>1</span></div>
+      </div>
+    </div>
+  </div>
+  <figcaption>{{ include.caption }}</figcaption>
+</figure>
+<script>
+  (function () {
+    var root = document.getElementById('transport');
+    var frames = root.querySelectorAll('.transport__frame img');
+    var slider = root.querySelector('input');
+    var ticks = root.querySelectorAll('.transport__ticks span');
+    var play = root.querySelector('.viewer__play');
+    var names = ['t = 0', 't = 0.1', 't = 0.25', 't = 0.5', 't = 1'];
+    var last = names.length - 1;
+    var timer = null;
+    var used = false;
+
+    function show(k) {
+      slider.value = k;
+      slider.setAttribute('aria-valuetext', names[k]);
+      for (var i = 0; i < frames.length; i++) {
+        frames[i].style.transform = 'translateX(' + (-100 * k / names.length) + '%)';
+      }
+      for (var j = 0; j < ticks.length; j++) {
+        ticks[j].className = j === k ? 'is-current' : '';
+      }
+    }
+
+    function stop() {
+      clearInterval(timer);
+      timer = null;
+      play.textContent = 'Play';
+    }
+
+    function start() {
+      var k = Number(slider.value) === last ? 0 : Number(slider.value);
+      show(k);
+      play.textContent = 'Pause';
+      timer = setInterval(function () {
+        k += 1;
+        show(k);
+        if (k === last) { stop(); }
+      }, 900);
+    }
+
+    play.addEventListener('click', function () {
+      used = true;
+      if (timer) { stop(); } else { start(); }
+    });
+
+    slider.addEventListener('input', function () {
+      used = true;
+      stop();
+      show(Number(slider.value));
+    });
+
+    show(0);
+
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!still && 'IntersectionObserver' in window) {
+      window.addEventListener('load', function () {
+        new IntersectionObserver(function (entries, observer) {
+          if (!entries[0].isIntersecting) { return; }
+          observer.disconnect();
+          if (!used) { start(); }
+        }, { threshold: 0.4 }).observe(root.querySelector('.transport__tiles'));
+      });
+    }
+  })();
+</script>

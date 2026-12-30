@@ -1,0 +1,21 @@
+{% comment %}
+  One entry of _data/publications.yml as a list item.
+  Usage: {% include publication.html pub=item %}
+  label    text for the left column of the CV
+  grouped  true below a heading that already says "In preparation"
+{% endcomment %}
+{% assign pub = include.pub %}
+{% assign show_venue = true %}
+{% if pub.group == "preparation" %}{% if include.label or include.grouped %}{% assign show_venue = false %}{% endif %}{% endif %}
+<li class="pub">
+  {% if include.label %}<span class="cv-date">{{ include.label }}</span>{% endif %}
+  <p class="pub__title">{{ pub.title }}</p>
+  <p class="pub__authors">{{ pub.authors | replace: ". ", ".&nbsp;" | markdownify | remove: "<p>" | remove: "</p>" | strip }}{% if pub.note %} <span class="nowrap">({{ pub.note | markdownify | remove: "<p>" | remove: "</p>" | strip }})</span>{% endif %}</p>
+  {% if show_venue %}<p class="pub__venue">{{ pub.venue | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>{% endif %}
+  {% if pub.award %}<p class="pub__award">{{ pub.award }}</p>{% endif %}
+  {% if pub.links %}
+  <p class="pub__links">
+    {% for link in pub.links %}<a href="{% unless link.url contains '://' %}{{ base_path }}{% endunless %}{{ link.url }}">{{ link.label }}</a>{% endfor %}
+  </p>
+  {% endif %}
+</li>

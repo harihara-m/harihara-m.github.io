@@ -1,0 +1,28 @@
+# Fellowships and awards, newest first. All of them are on /cv/; those with
+# home: true are also on the home page. text is Markdown, amount is optional
+# and only shown on the CV.
+
+- year: "2026"
+  text: "Best Figure Award, *Journal of Data and Societal Endeavors*"
+  amount: USD 250
+  home: true
+- year: "2026"
+  text: "IBM Ireland Graduate Fellowship, University of Notre Dame Dublin"
+  amount: USD 4,500
+  home: true
+- year: "2026"
+  text: "Honorable Mention, Best Use of Data and/or Math Modeling Award, University of Notre Dame"
+- year: "2026"
+  text: "People's Choice Talk Award, Interdisciplinary Graduate Research Symposium, University of Notre Dame"
+  amount: USD 250
+  home: true
+- year: "2025"
+  text: "Departmental Award for the highest score in the Applied Mathematics qualifying examination, ACMS Department, University of Notre Dame"
+  amount: USD 500
+  home: true
+- year: "2022–2024"
+  text: "NBHM Master's Fellowship, [National Board for Higher Mathematics](https://www.imsc.res.in/~nbhm/), Government of India"
+  amount: INR 168,000 over two years
+  home: true
+- year: "2022"
+  text: "Valedictorian, BSc Mathematics (2019–2022 batch), Maharaja Purna Chandra (MPC) Autonomous College, Odisha, India"

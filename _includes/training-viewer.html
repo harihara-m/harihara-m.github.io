@@ -1,0 +1,106 @@
+{% comment %}
+  Training video on the TokaMind page: three runs side by side, 30 frames,
+  three per epoch, 3 frames per second. The poster is the last frame. Labels
+  are text on top of the video, so they stay readable on phones. JavaScript
+  replaces the browser's controls with a slider over the epochs. The video
+  plays once when it scrolls into view, unless the visitor asks for reduced
+  motion. Styles are in _sass/_project.scss.
+{% endcomment %}
+{% include base_path %}
+<figure class="fig" id="training">
+  <div class="fig__stage">
+    <div class="training">
+      <div class="training__columns">
+        <div class="panel"><span class="panel__title">Data only</span><span class="panel__note">−Δ*ψ</span></div>
+        <div class="panel"><span class="panel__title">Strong form</span><span class="panel__note">−Δ*ψ</span></div>
+        <div class="panel"><span class="panel__title">Weak form</span><span class="panel__note">Wψ</span></div>
+      </div>
+      <div class="training__screen">
+        <video src="{{ base_path }}/images/projects/tokamind/training.mp4" poster="{{ base_path }}/images/projects/tokamind/training.webp" width="1248" height="976" preload="metadata" controls muted playsinline aria-label="Video of ten training epochs. Upper row: the operator applied to the predicted flux. Lower row: the same for the reference, always a single smooth peak. With the data loss alone the prediction stays jagged. With the strong-form or weak-form loss it moves close to the reference."></video>
+        <span class="training__row">Prediction</span>
+        <span class="training__row">Reference</span>
+      </div>
+      <div class="viewer__controls">
+        <button type="button" class="viewer__play">Play</button>
+        <div class="viewer__time">
+          <input type="range" min="0" max="29" step="1" value="29" aria-label="Training progress" aria-valuetext="Epoch 10 of 10">
+          <span class="training__epoch" aria-hidden="true">Epoch 10 of 10</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <figcaption>{{ include.caption }}</figcaption>
+</figure>
+<script>
+  (function () {
+    var root = document.getElementById('training');
+    var video = root.querySelector('video');
+    var slider = root.querySelector('input');
+    var epoch = root.querySelector('.training__epoch');
+    var play = root.querySelector('.viewer__play');
+    var fps = 3;
+    var last = Number(slider.max);
+    var used = false;
+
+    function show(k) {
+      var name = 'Epoch ' + (Math.floor(k / 3) + 1) + ' of 10';
+      slider.value = k;
+      slider.setAttribute('aria-valuetext', name);
+      epoch.textContent = name;
+    }
+
+    function follow() {
+      if (video.paused) { return; }
+      show(Math.min(last, Math.floor(video.currentTime * fps)));
+      requestAnimationFrame(follow);
+    }
+
+    function start() {
+      if (Number(slider.value) === last) { video.currentTime = 0; }
+      var started = video.play();
+      if (started) { started.catch(function () {}); }
+    }
+
+    video.removeAttribute('controls');
+
+    video.addEventListener('play', function () {
+      play.textContent = 'Pause';
+      follow();
+    });
+
+    video.addEventListener('pause', function () {
+      play.textContent = 'Play';
+    });
+
+    video.addEventListener('ended', function () {
+      show(last);
+    });
+
+    /* the poster stays when the video can't be loaded */
+    video.addEventListener('error', function () {
+      root.querySelector('.viewer__controls').style.display = 'none';
+    });
+
+    play.addEventListener('click', function () {
+      used = true;
+      if (video.paused) { start(); } else { video.pause(); }
+    });
+
+    slider.addEventListener('input', function () {
+      var k = Number(slider.value);
+      used = true;
+      video.pause();
+      video.currentTime = (k + 0.5) / fps;
+      show(k);
+    });
+
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!still && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries, observer) {
+        if (!entries[0].isIntersecting) { return; }
+        observer.disconnect();
+        if (!used) { start(); }
+      }, { threshold: 0.6 }).observe(video);
+    }
+  })();
+</script>

@@ -3,8 +3,6 @@ layout: archive
 title: "Beyond Academics"
 permalink: /more/
 author_profile: true
-redirect_from:
-  - /resume
 ---
 
 {% include base_path %}
@@ -161,11 +159,9 @@ Below is a glimpse of some movies I have watched—spanning different cultures, 
 
 ## Fitness and Recreation:
 
-To maintain an active lifestyle and unwind, I regularly engage in various physical activities. I play badminton on the Notre Dame campus, incorporate gym workouts into my routine, and often run 5Ks around the scenic campus lakes. If you are an ND student interested in badminton, gym workouts, or group runs, feel free to connect, I would be happy to join!
+To maintain an active lifestyle and unwind, I regularly engage in various physical activities. I play badminton on the Notre Dame campus, incorporate gym workouts into my routine, and often run 5Ks around the scenic campus lakes. I also run 5K and 10K races. If you are an ND student interested in badminton, gym workouts, or group runs, feel free to connect, I would be happy to join!
 
 ## Travel and Cultural Exploration:
-
-Traveling is another passion of mine. I enjoy exploring different cultures and landscapes. Traveling allows me to broaden my perspective and appreciate the diversity of our world. So far, my travels have taken me to:
 
 <style>
   /* 1. Remove default browser markers to start fresh */
@@ -256,6 +252,7 @@ Traveling is another passion of mine. I enjoy exploring different cultures and l
           <li><span class="city-name">Konark</span>
             <ul>
               <li>Konark Sun Temple (UNESCO World Heritage Site)</li>
+              <li>Chandrabhaga Beach</li>
             </ul>
           </li>
           <li><span class="city-name">Baripada & Mayurbhanj</span>
@@ -357,6 +354,7 @@ Traveling is another passion of mine. I enjoy exploring different cultures and l
               <li>Indiana Dunes State Park (sand dunes along Lake Michigan)</li>
             </ul>
           </li>
+          <li><span class="city-name">Turkey Run State Park</span></li>
         </ul>
       </details>
       <details>
@@ -422,6 +420,8 @@ Traveling is another passion of mine. I enjoy exploring different cultures and l
                <li>Fernwood Botanical Garden</li>
             </ul>
           </li>
+          <li><span class="city-name">Detroit</span></li>
+          <li><span class="city-name">Grand Rapids</span></li>
         </ul>
       </details>
       <details>
@@ -449,6 +449,45 @@ Traveling is another passion of mine. I enjoy exploring different cultures and l
                <li class="uni-item">🎓 University of Oklahoma</li>
              </ul>
           </li>
+        </ul>
+      </details>
+      <details>
+        <summary><span class="state-title">Arizona</span></summary>
+        <ul>
+          <li><span class="city-name">Petrified Forest National Park</span>
+            <ul>
+              <li>Painted Desert</li>
+              <li>Blue Mesa</li>
+            </ul>
+          </li>
+          <li><span class="city-name">Meteor Crater</span></li>
+          <li><span class="city-name">Grand Canyon National Park</span></li>
+          <li><span class="city-name">Page</span>
+            <ul>
+              <li>Horseshoe Bend</li>
+              <li>Antelope Canyon</li>
+            </ul>
+          </li>
+        </ul>
+      </details>
+      <details>
+        <summary><span class="state-title">New Mexico</span></summary>
+        <ul>
+          <li><span class="city-name">Albuquerque</span></li>
+        </ul>
+      </details>
+      <details>
+        <summary><span class="state-title">Tennessee</span></summary>
+        <ul>
+          <li><span class="city-name">Great Smoky Mountains National Park</span></li>
+          <li><span class="city-name">Gatlinburg</span></li>
+          <li><span class="city-name">Pigeon Forge</span></li>
+        </ul>
+      </details>
+      <details>
+        <summary><span class="state-title">Kentucky</span></summary>
+        <ul>
+          <li><span class="city-name">Lexington</span></li>
         </ul>
       </details>
     </div>

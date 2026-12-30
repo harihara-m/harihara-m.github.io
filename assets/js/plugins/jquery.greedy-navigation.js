@@ -1,8 +1,11 @@
 /*
 * Greedy Navigation
 *
-* http://codepen.io/lukejacksonn/pen/PwmwWV
+* Links that do not fit in the masthead move into the menu behind the button.
 *
+* Based on http://codepen.io/lukejacksonn/pen/PwmwWV, without the recursion:
+* every update starts from the full list, so the result depends only on the
+* current width.
 */
 
 var $nav = $('#site-nav');
@@ -10,63 +13,47 @@ var $btn = $('#site-nav button');
 var $vlinks = $('#site-nav .visible-links');
 var $hlinks = $('#site-nav .hidden-links');
 
-var breaks = [];
+function toggleMenu(open) {
+  $hlinks.toggleClass('hidden', !open);
+  $btn.toggleClass('close', open).attr('aria-expanded', open ? 'true' : 'false');
+}
 
 function updateNav() {
 
-  var availableSpace = $btn.hasClass('hidden') ? $nav.width() : $nav.width() - $btn.width() - 30;
+  // Start with every link visible
+  $vlinks.append($hlinks.children());
+  $btn.addClass('hidden');
 
-  // The visible list is overflowing the nav
-  if($vlinks.width() > availableSpace) {
-
-    // Record the width of the list
-    breaks.push($vlinks.width());
-
-    // Move item to the hidden list
-    $vlinks.children('*:not(.masthead__menu-item--lg)').last().prependTo($hlinks);
-
-    // Show the dropdown btn
-    if($btn.hasClass('hidden')) {
-      $btn.removeClass('hidden');
-    }
-
-  // The visible list is not overflowing
-  } else {
-
-    // There is space for another item in the nav
-    if(availableSpace > breaks[breaks.length-1]) {
-
-      // Move the item to the visible list
-      $hlinks.children().first().appendTo($vlinks);
-      breaks.pop();
-    }
-
-    // Hide the dropdown btn if hidden list is empty
-    if(breaks.length < 1) {
-      $btn.addClass('hidden');
-      $hlinks.addClass('hidden');
+  // Move links into the menu, last one first, until the rest fit
+  if ($vlinks.width() > $nav.width()) {
+    $btn.removeClass('hidden');
+    while ($vlinks.children().length && $vlinks.width() > $nav.width() - $btn.outerWidth() - 8) {
+      $vlinks.children().last().prependTo($hlinks);
     }
   }
 
-  // Keep counter updated
-  $btn.attr("count", breaks.length);
-
-  // Recur if the visible list is still overflowing the nav
-  if($vlinks.width() > availableSpace) {
-    updateNav();
+  if (!$hlinks.children().length) {
+    toggleMenu(false);
   }
 
 }
 
-// Window listeners
-
-$(window).resize(function() {
-  updateNav();
-});
-
 $btn.on('click', function() {
-  $hlinks.toggleClass('hidden');
-  $(this).toggleClass('close');
+  toggleMenu($hlinks.hasClass('hidden'));
 });
+
+// Close the menu with Escape or a click elsewhere
+$(document).on('click keydown', function(event) {
+  if (event.type === 'keydown' ? event.key === 'Escape' : !$(event.target).closest('#site-nav').length) {
+    toggleMenu(false);
+  }
+});
+
+$(window).resize(updateNav);
 
 updateNav();
+
+// The web font changes the width of the links once it has loaded
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(updateNav);
+}

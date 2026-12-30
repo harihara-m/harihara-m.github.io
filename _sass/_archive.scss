@@ -64,7 +64,7 @@
 
 .archive__item-excerpt {
   margin-top: 0;
-  font-size: $type-size-6;
+  font-size: 0.9375rem;
 
   & + p {
     text-indent: 0;
@@ -244,18 +244,135 @@
   border-bottom: 1px solid $border-color;
 }
 
+/* uses the full page width instead of the reading column */
+.archive--wide {
+  max-width: none;
+
+  > h2:not(:first-of-type) {
+    margin-top: 3em;
+  }
+}
+
+
+/*
+   CV (_pages/cv.md): one row per entry, dates in a column on the left
+   ========================================================================== */
+
+$cv-column: 12.5rem;
+$cv-gap   : 2rem;
+
+.cv {
+  > p,
+  > .jump {
+    max-width: $content-max-width;
+  }
+
+  > h2,
+  > h2:not(:first-of-type) {
+    margin: 3.25rem 0 1.4rem;
+    padding: 1.1rem 0 0;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    border-top: 3px solid var(--rule-color);
+    border-bottom: 0;
+  }
+
+  > ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    > li {
+      position: relative;
+      margin: 0;
+      padding: 0.9rem 0;
+      border-top: 1px solid $border-color;
+
+      @include breakpoint($medium-wide) {
+        padding-left: $cv-column + $cv-gap;
+      }
+
+      &:first-child {
+        padding-top: 0;
+        border-top: 0;
+
+        > .cv-date {
+          top: 0;
+        }
+      }
+
+      > ul {
+        max-width: 45rem;
+        margin: 0.4rem 0 0;
+        padding-left: 1.15rem;
+        list-style: disc;
+
+        li {
+          margin-bottom: 0.3rem;
+
+          &::marker {
+            color: $light-gray;
+          }
+        }
+      }
+    }
+  }
+
+  > .skills {
+    column-gap: $cv-gap;
+
+    > div {
+      @include breakpoint($medium-wide) {
+        grid-template-columns: $cv-column minmax(0, 1fr);
+        gap: $cv-gap;
+      }
+    }
+  }
+}
+
 .cv-date {
   display: block;
   color: $muted-text-color;
-  font-size: 0.9em;
+  font-size: 0.9375rem;
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
 
-  @include breakpoint($small) {
-    display: inline;
-    float: right;
-    margin-left: 1rem;
+  @include breakpoint($medium-wide) {
+    position: absolute;
+    top: 0.9rem;
+    left: 0;
+    width: $cv-column;
+    line-height: 1.75;
   }
+}
+
+/* links to the sections of a long page */
+.archive .jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+
+  a {
+    padding: 0.35rem 0.8rem;
+    color: $text-color;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-decoration: none;
+    border: 1px solid $border-color;
+    border-radius: 999px;
+
+    &:hover {
+      color: $primary-color;
+      text-decoration: none;
+      border-color: currentColor;
+    }
+  }
+}
+
+/* keep the heading clear of the fixed masthead after a jump */
+.archive > h2 {
+  scroll-margin-top: 5rem;
 }
 
 
@@ -272,6 +389,15 @@
 
   .page__meta {
     margin: 0;
+  }
+
+  /* on the page of a single talk, where the theme floats the date line */
+  .page & {
+    margin-bottom: 1.5em;
+  }
+
+  .page .page__inner-wrap & .page__meta {
+    float: none;
   }
 }
 

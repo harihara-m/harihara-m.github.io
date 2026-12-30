@@ -1,9 +1,9 @@
 /* ==========================================================================
    HOME (_layouts/home.html)
 
-   Text on the left; photo, profile links and institution logos stacked in a
-   narrow column on the right. On small screens the profile comes first and
-   the logos last.
+   Introduction on the left; photo, profile links and institution logos
+   stacked in a narrow column on the right. On small screens the profile
+   comes first and the logos last. Full-width sections follow below.
    ========================================================================== */
 
 .home {
@@ -29,6 +29,122 @@
 .home__main {
   grid-area: main;
   min-width: 0;
+}
+
+.home__headline {
+  margin: 0 0 1.4rem;
+  font-size: clamp(2rem, 6.2vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+}
+
+.home__intro {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+
+  p {
+    margin-bottom: 1.1em;
+  }
+}
+
+.home__main .actions {
+  margin-top: 1.6rem;
+}
+
+.home__main .home__label {
+  margin: 2.25rem 0 0.75rem;
+  color: $heading-color;
+  font-weight: 600;
+}
+
+/*
+   Sections below the introduction
+   ========================================================================== */
+
+.home-section {
+  margin-top: 4.5rem;
+}
+
+.home-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+  padding-top: 1.1rem;
+  border-top: 3px solid var(--rule-color);
+
+  h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  a {
+    font-size: 0.9375rem;
+    text-decoration-color: $link-underline-color;
+
+    &:hover {
+      color: $link-color-hover;
+    }
+  }
+}
+
+.home-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 4rem;
+
+  @include breakpoint($medium-wide) {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+}
+
+.skills {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem 3rem;
+  margin: 0;
+
+  @include breakpoint($medium-wide) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  dt {
+    margin: 0 0 0.35rem;
+    color: $heading-color;
+    font-size: 1.0625rem;
+    font-weight: 650;
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+/* on the CV: one row per group */
+.skills--rows {
+  gap: 0.9rem;
+
+  @include breakpoint($medium-wide) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  > div {
+    @include breakpoint($small) {
+      display: grid;
+      grid-template-columns: 13rem minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+  }
+
+  dt {
+    margin-bottom: 0;
+    font-size: 1em;
+  }
 }
 
 /*
@@ -116,7 +232,7 @@
     }
 
     li {
-      font-size: $type-size-6;
+      font-size: 0.875rem;
       line-height: 1.6;
     }
 
@@ -195,12 +311,4 @@
       mix-blend-mode: screen;
     }
   }
-}
-
-/* about.md lifts every "div a" on hover; keep the sidebar still */
-.home__profile a:hover,
-.home__logo:hover {
-  -webkit-transform: none;
-          transform: none;
-  box-shadow: none !important;
 }

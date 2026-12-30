@@ -1,0 +1,61 @@
+---
+layout: default
+---
+
+{% comment %}
+  Front matter: title, kicker, summary; optionally links (label, url), facts
+  (label, value in Markdown) and the card fields used by work-card.html.
+{% endcomment %}
+{% include base_path %}
+
+<div id="main" role="main">
+  <article class="project" itemscope itemtype="http://schema.org/CreativeWork">
+    <meta itemprop="datePublished" content="{{ page.date | date: '%Y-%m-%d' }}">
+    <header class="project__head">
+      <div>
+        <p class="project__kicker"><a href="{{ base_path }}/project/">Projects</a> / {{ page.kicker | smartify }}</p>
+        <h1 class="project__title" itemprop="headline">{{ page.title }}</h1>
+        <p class="project__summary" itemprop="description">{{ page.summary | smartify }}</p>
+        {% if page.links %}
+        <div class="actions">
+          {% for link in page.links %}
+          <a class="btn{% unless forloop.first %} btn--inverse{% endunless %}" href="{% unless link.url contains '://' %}{{ base_path }}{% endunless %}{{ link.url }}">{{ link.label }}</a>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+
+      {% if page.facts %}
+      <dl class="project__facts">
+        {% for fact in page.facts %}
+        <div>
+          <dt>{{ fact.label }}</dt>
+          <dd>{{ fact.value | markdownify | remove: "<p>" | remove: "</p>" | strip }}</dd>
+        </div>
+        {% endfor %}
+      </dl>
+      {% endif %}
+    </header>
+
+    <div class="project__body page__content" itemprop="text">
+      {{ content }}
+    </div>
+  </article>
+
+  {% assign others = site.project | where_exp: "item", "item.featured" | sort: "featured" %}
+  <aside class="project__more" aria-labelledby="more-projects">
+    <div class="home-section__head">
+      <h2 id="more-projects">Other projects</h2>
+      <a href="{{ base_path }}/project/">All projects</a>
+    </div>
+    <div class="work">
+      {% assign shown = 0 %}
+      {% for project in others %}
+        {% if project.url != page.url and shown < 3 %}
+          {% include work-card.html project=project %}
+          {% assign shown = shown | plus: 1 %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </aside>
+</div>

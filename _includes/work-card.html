@@ -1,0 +1,21 @@
+{% comment %}
+  Card for one project.
+  Usage: {% include work-card.html project=project lead=true %}
+  Front matter: title, kicker, summary, and optionally teaser, teaser_alt,
+  teaser_color (background of the image, fills the space around it) and award.
+  lead makes the card span the full width of the home page.
+{% endcomment %}
+{% assign card = include.project %}
+<article class="work-card{% if card.teaser %} work-card--media{% endif %}{% if include.lead %} work-card--lead{% endif %}">
+  {% if card.teaser %}
+  <div class="work-card__media"{% if card.teaser_color %} style="background-color: {{ card.teaser_color }}"{% endif %}>
+    <img src="{{ base_path }}{{ card.teaser }}" alt="{{ card.teaser_alt }}" width="1200" height="800"{% unless include.lead %} loading="lazy"{% endunless %}>
+  </div>
+  {% endif %}
+  <div class="work-card__body">
+    <p class="work-card__meta">{{ card.kicker | smartify }}</p>
+    <h3 class="work-card__title"><a href="{{ base_path }}{{ card.url }}">{{ card.title }}</a></h3>
+    <p class="work-card__text">{{ card.summary | smartify }}</p>
+    {% if card.award %}<p class="work-card__award">{{ card.award }}</p>{% endif %}
+  </div>
+</article>

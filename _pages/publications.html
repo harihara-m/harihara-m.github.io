@@ -3,41 +3,24 @@ layout: archive
 title: "Publications"
 permalink: /publications/
 author_profile: true
+description: "Journal articles, workshop papers and manuscripts by Harihara Maharna."
 ---
-
-{% if site.author.googlescholar %}
-<div class="wordwrap">You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar
-        profile</a>.</div>
-{% endif %}
 
 {% include base_path %}
 
-<ol reversed>
-    <li>K. Arun, A. Krishnamurthy, and <a href="https://scholar.google.com/citations?user=xUMkKU8AAAAJ&hl=en">H.
-            Maharna</a>. An asymptotic preserving and energy stable scheme for the euler system with congestion
-        constraint. Applied Mathematics and Computation, 495:129306, 2025. [<a
-            href="https://arxiv.org/abs/2406.14168">arXiv</a> | <a
-            href="https://doi.org/10.1016/j.amc.2025.129306">link</a>] </li>
-</ol>
+<p>My articles are also on <a href="{{ site.author.googlescholar }}">Google Scholar</a>.</p>
 
-<!--<!-- New style rendering if publication categories are defined -->
-<!--{% if site.publication_category %}-->
-<!--{% for category in site.publication_category %}-->
-<!--{% assign title_shown = false %}-->
-<!--{% for post in site.publications reversed %}-->
-<!--{% if post.category != category[0] %}-->
-<!--{% continue %}-->
-<!--{% endif %}-->
-<!--{% unless title_shown %}-->
-<!--<h2>{{ category[1].title }}</h2>-->
-<!--<hr />-->
-<!--{% assign title_shown = true %}-->
-<!--{% endunless %}-->
-<!--{% include archive-single.html %}-->
-<!--{% endfor %}-->
-<!--{% endfor %}-->
-<!--{% else %}-->
-<!--{% for post in site.publications reversed %}-->
-<!--{% include archive-single.html %}-->
-<!--{% endfor %}-->
-<!--{% endif %}-->
+{% comment %} Entries are in _data/publications.yml {% endcomment %}
+{% assign groups = "journal:Journal articles|workshop:Workshop papers|preparation:In preparation" | split: "|" %}
+{% for group in groups %}
+  {% assign parts = group | split: ":" %}
+  {% assign items = site.data.publications | where: "group", parts[0] %}
+  {% if items.size > 0 %}
+<h2>{{ parts[1] }}</h2>
+<ul class="pubs">
+  {% for item in items %}
+    {% include publication.html pub=item grouped=true %}
+  {% endfor %}
+</ul>
+  {% endif %}
+{% endfor %}

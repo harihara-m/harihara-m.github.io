@@ -1,0 +1,25 @@
+# News on the home page, newest first.
+#
+# To add an item, copy one of the entries below to the top of the list.
+# date is shown as written; text is Markdown, so *italics* and [links](/cv/) work.
+
+- date: December 2026
+  text: "Presenting the Variational Neural Lagrangian Method at the [Joint Mathematics Meetings](https://jointmathematicsmeetings.org/jmm) in Chicago on January 14, 2027."
+
+- date: October 2026
+  text: "Our paper [Toward a Physics-Aware TokaMind](https://openreview.net/forum?id=balvJba99q) was accepted as a poster at the NeurIPS 2026 Workshop on Physical Understanding for Decision-Making."
+
+- date: October 2026
+  text: "Won the Best Figure Award from the *Journal of Data and Societal Endeavors* (Lucy Family Institute, Notre Dame) for [Hemodynamic Predictors of Abdominal Aortic Aneurysm Rupture Risk](https://sites.nd.edu/dsejournal/research-articles/)."
+
+- date: September 2026
+  text: "Presented a [poster](/talks/2026-09-sciml-workshop-notre-dame/) on the Variational Neural Lagrangian Method at the Scientific Machine Learning Workshop at Notre Dame."
+
+- date: Fall 2026
+  text: "Serving as Social Co-Chair of Notre Dame's Graduate Student Government for 2026–2027."
+
+- date: Summer 2026
+  text: "Joined IBM Research Ireland as a summer research intern to work on [physics-informed training of TokaMind](/project/tokamind), supported by the IBM Ireland Graduate Fellowship."
+
+- date: March 2026
+  text: "Won the People's Choice Talk Award at Notre Dame's Interdisciplinary Graduate Research Symposium for [When Fluids Can't Make Up Their Mind](/talks/2026-03-graduate-research-symposium/)."

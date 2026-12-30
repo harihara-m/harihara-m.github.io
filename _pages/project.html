@@ -3,18 +3,24 @@ layout: archive
 title: "Projects"
 permalink: /project/
 author_profile: true
+classes: archive--wide
+description: "Research, internship and course projects: neural solvers for partial differential equations, physics-informed training for fusion plasmas, finite volume schemes and blood flow simulation."
 ---
 
 {% include base_path %}
 
-<h2>Research and Internship Projects</h2>
-{% assign main_projects = site.project | where: "type", "Project" | sort: 'date' | reverse %}
-{% for post in main_projects %}
-{% include archive-single.html %}
-{% endfor %}
+<h2>Research and internship projects</h2>
+<div class="work work--list">
+  {% assign main_projects = site.project | where: "type", "Project" | sort: "date" | reverse %}
+  {% for post in main_projects %}
+    {% include work-card.html project=post %}
+  {% endfor %}
+</div>
 
-<h2>Selected Class Projects</h2>
-{% assign class_projects = site.project | where: "type", "Class Project" | sort: 'date' | reverse %}
-{% for post in class_projects %}
-{% include archive-single.html %}
-{% endfor %}
+<h2>Selected class projects</h2>
+<div class="work work--list">
+  {% assign class_projects = site.project | where: "type", "Class Project" | sort: "date" | reverse %}
+  {% for post in class_projects %}
+    {% include work-card.html project=post %}
+  {% endfor %}
+</div>

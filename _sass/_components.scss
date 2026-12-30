@@ -1,0 +1,618 @@
+/* ==========================================================================
+   COMPONENTS
+
+   Building blocks shared by the home page, the project pages, the
+   publication list and the CV.
+   ========================================================================== */
+
+/* backdrop for research images; the same in both themes */
+$stage-color      : #10151e;
+$stage-text-color : #e8edf4;
+$stage-muted-color: #a7b3c2;
+$card-radius      : 12px;
+$small-text       : 0.875rem;
+
+
+/*
+   Row of buttons
+   ========================================================================== */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+
+  .btn {
+    margin: 0;
+    padding: 0.7em 1.15em;
+    font-size: 0.9rem;
+    line-height: 1.3;
+
+    &,
+    &:hover {
+      text-decoration: none;
+    }
+  }
+
+  /* as tall as the outlined buttons next to it */
+  .btn:not(.btn--inverse) {
+    border: 1px solid transparent !important;
+  }
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+
+/*
+   Chips (research interests)
+   ========================================================================== */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0;
+    padding: 0.3rem 0.8rem;
+    color: var(--chip-text-color);
+    font-size: $small-text;
+    font-weight: 500;
+    line-height: 1.4;
+    background-color: var(--chip-color);
+    border-radius: 999px;
+  }
+}
+
+
+/*
+   Work cards (_includes/work-card.html)
+
+   .work        lead card across the top, the other cards in columns below it
+   .work--list  one card per row, image on the left
+   .work--more  small cards at the end of a project page
+   On narrow screens every card stacks its image on top of the text.
+   ========================================================================== */
+
+.work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+
+  @include breakpoint($medium-wide) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.work--list {
+  @include breakpoint($medium-wide) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.work-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: $surface-color;
+  border: 1px solid $border-color;
+  border-radius: $card-radius;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    border-color: $light-gray;
+    box-shadow: $overlay-shadow;
+  }
+}
+
+.work-card__media {
+  flex: 0 0 auto;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background-color: $stage-color;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.work-card__body {
+  padding: 1.15rem 1.35rem 1.4rem;
+}
+
+.work-card__meta {
+  margin: 0 0 0.35rem;
+  color: $muted-text-color;
+  font-size: $small-text;
+  line-height: 1.45;
+}
+
+.work-card__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+  line-height: 1.3;
+
+  a {
+    color: $heading-color;
+    text-decoration: none;
+
+    /* the whole card is the click target */
+    &:after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      border-radius: $card-radius;
+    }
+
+    &:focus {
+      outline: none;
+    }
+
+    &:focus-visible:after {
+      outline: 2px solid $primary-color;
+      outline-offset: -2px;
+    }
+  }
+
+  .work-card:hover & a {
+    color: $primary-color;
+    text-decoration: none;
+  }
+}
+
+.work-card__text {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.work-card__award {
+  margin: 0.75rem 0 0;
+  color: $heading-color;
+  font-size: $small-text;
+  font-weight: 600;
+}
+
+/* Image beside the text. The box is as tall as the text; the image is never
+   cropped, so its labels stay readable, and teaser_color fills the rest. */
+@mixin work-card-row($image-width) {
+  display: grid;
+  grid-template-columns: $image-width minmax(0, 1fr);
+  align-items: center;
+
+  .work-card__media {
+    align-self: stretch;
+    aspect-ratio: auto;
+
+    img {
+      object-fit: contain;
+    }
+  }
+}
+
+/* tablets: rows everywhere */
+@media screen and (min-width: 600px) and (max-width: 899px) {
+  .work-card--media {
+    @include work-card-row(40%);
+  }
+}
+
+@include breakpoint($medium-wide) {
+  .work-card--lead {
+    grid-column: 1 / -1;
+    @include work-card-row(56%);
+
+    .work-card__body {
+      padding: 2rem 2.25rem;
+    }
+
+    .work-card__title {
+      font-size: 1.625rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .work-card__text {
+      font-size: 1.0625rem;
+    }
+  }
+
+  .work--list .work-card--media {
+    @include work-card-row(38%);
+
+    .work-card__body {
+      padding: 1.5rem 2rem;
+    }
+
+    .work-card__title {
+      font-size: 1.3125rem;
+      letter-spacing: -0.015em;
+    }
+
+    .work-card__text {
+      max-width: 38rem;
+      font-size: 1rem;
+    }
+  }
+
+  .work--list .work-card:not(.work-card--media) {
+    .work-card__body {
+      padding: 1.5rem 2rem;
+    }
+
+    .work-card__text {
+      max-width: 46rem;
+      font-size: 1rem;
+    }
+  }
+}
+
+
+/*
+   Entries (experience and education)
+   ========================================================================== */
+
+.entries,
+.pubs,
+.news {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    margin: 0;
+    padding: 1.1rem 0;
+    border-top: 1px solid $border-color;
+
+    &:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+  }
+
+  p {
+    margin: 0;
+  }
+
+  a {
+    text-decoration: underline;
+    text-decoration-color: $link-underline-color;
+
+    &:hover {
+      color: $link-color-hover;
+      text-decoration-color: currentColor;
+    }
+  }
+}
+
+.entry__title {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+
+  a {
+    color: $heading-color;
+    text-decoration: none;
+
+    &:hover {
+      color: $primary-color;
+    }
+  }
+}
+
+.entry__meta {
+  color: $muted-text-color;
+  font-size: 0.9375rem;
+}
+
+.entry .entry__text {
+  margin-top: 0.4rem;
+}
+
+/* year on the left, one line of text on the right (awards) */
+.entries--dated > li {
+  display: grid;
+  grid-template-columns: 5.25rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+}
+
+
+/*
+   Publications (_includes/publication.html)
+   ========================================================================== */
+
+.pubs {
+  .pub__title {
+    color: $heading-color;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .pub__authors {
+    margin-top: 0.2rem;
+  }
+
+  .pub__venue {
+    color: $muted-text-color;
+  }
+
+  .pub__award {
+    color: $heading-color;
+    font-size: $small-text;
+    font-weight: 600;
+  }
+
+  .pub__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.1rem;
+    margin-top: 0.35rem;
+    font-size: 0.9375rem;
+  }
+}
+
+
+/*
+   News
+   ========================================================================== */
+
+.news__date {
+  color: $muted-text-color;
+  font-size: $small-text;
+}
+
+
+/*
+   Figures on project pages
+
+   .fig__stage  dark backdrop for renderings
+   .fig__plate  white backdrop for figures taken from papers
+   ========================================================================== */
+
+.fig {
+  display: block;
+  margin: 2.25rem 0 2.75rem;
+
+  img {
+    display: block;
+    margin: 0;
+    border-radius: 0;
+    transition: none;
+  }
+
+  figcaption {
+    max-width: $content-max-width;
+    margin: 0.9rem 0 0;
+    font-size: $small-text;
+    line-height: 1.6;
+  }
+}
+
+.fig__stage {
+  overflow: hidden;
+  padding: 1.25rem;
+  color: $stage-text-color;
+  background-color: $stage-color;
+  border: 1px solid var(--stage-border-color);
+  border-radius: $card-radius;
+
+  @include breakpoint($medium-wide) {
+    padding: 1.75rem 2rem;
+  }
+}
+
+.fig__plate {
+  overflow-x: auto;
+  padding: 1rem;
+  background-color: #fff;
+  border: 1px solid $border-color;
+  border-radius: $card-radius;
+
+  @include breakpoint($medium-wide) {
+    padding: 1.5rem;
+  }
+
+  /* wide paper figures scroll sideways instead of shrinking until the axis
+     labels can't be read */
+  img {
+    min-width: 40rem;
+  }
+}
+
+/* two plots next to each other, below each other on phones */
+.fig__pair {
+  display: grid;
+  gap: 1.5rem;
+
+  @include breakpoint($medium) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  img {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+  }
+}
+
+/* panels side by side, each with its own label */
+
+.panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1.25rem;
+
+  @include breakpoint($medium-wide) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.panel__title {
+  color: $stage-text-color;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.panel__note {
+  color: $stage-muted-color;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.panel img {
+  width: 100%;
+  height: auto;
+}
+
+/* images line up at the bottom even if one label wraps */
+.panel__title + img,
+.panel__note + img {
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+/* two labels under one image that shows two objects */
+.panel__pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 0.25rem;
+  color: $stage-muted-color;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+/* color scale */
+
+.scale {
+  margin-top: 0.9rem;
+  color: $stage-muted-color;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+.scale__bar {
+  height: 0.5rem;
+  margin-bottom: 0.3rem;
+  border-radius: 999px;
+}
+
+.scale__bar--coolwarm {
+  background: linear-gradient(to right, #3d50c3, #6585ec, #8fb1fe, #b9d0f9, #dcdddd, #f4c5ad, #f59c7d, #e0654f, #b71128);
+}
+
+.scale__bar--rdbu {
+  background: linear-gradient(to right, #053061, #2166ac, #4393c3, #92c5de, #d1e5f0, #f7f7f7, #fddbc7, #f4a582, #d6604d, #b2182b, #67001f);
+}
+
+.scale__bar--pink {
+  background: linear-gradient(to right, #ffffff, #f4f4dd, #e9e9b5, #ddcca4, #d0ab93, #c38280, #a16868, #744a4a, #1e0000);
+}
+
+.scale__ends {
+  display: flex;
+  justify-content: space-between;
+}
+
+
+/*
+   Data tables on project pages
+   ========================================================================== */
+
+.table-scroll {
+  overflow-x: auto;
+  margin: 1.75rem 0 2.25rem;
+}
+
+.data-table {
+  width: 100%;
+  min-width: 42rem;
+  margin: 0;
+  font-size: 0.9375rem;
+  border: 0;
+
+  caption {
+    padding-bottom: 0.75rem;
+    color: $muted-text-color;
+    font-size: $small-text;
+    line-height: 1.6;
+    text-align: left;
+    caption-side: top;
+  }
+
+  thead {
+    background-color: transparent;
+    border-bottom: 1px solid $light-gray;
+
+    td {
+      border-bottom: 0;
+    }
+  }
+
+  td {
+    font-variant-numeric: tabular-nums;
+  }
+
+  th,
+  td {
+    padding: 0.55rem 0.75rem;
+    text-align: right;
+    border-right: 0;
+
+    &:first-child {
+      padding-left: 0;
+      text-align: left;
+    }
+  }
+
+  th {
+    color: $heading-color;
+    font-weight: 600;
+  }
+
+  tbody th {
+    font-weight: 500;
+    border-bottom: 1px solid $border-color;
+  }
+
+  /* first column of the second group of numbers */
+  .is-group {
+    padding-left: 2rem;
+  }
+
+  /* on narrow screens the numbers scroll under the row labels */
+  @media screen and (max-width: 767px) {
+    th:first-child,
+    td:first-child {
+      position: sticky;
+      left: 0;
+      padding-right: 1rem;
+      background-color: $background-color;
+    }
+  }
+}

@@ -1,23 +1,44 @@
 ---
 layout: archive
-title: "Curriculum Vitae"
+title: "Curriculum vitae"
 permalink: /cv/
 author_profile: true
+classes: archive--wide cv
+description: "CV of Harihara Maharna: education, research experience, publications, skills, awards, teaching and talks."
 redirect_from:
   - /resume
 ---
 
 {% include base_path %}
 
-PhD Candidate in Applied and Computational Mathematics at the University of Notre Dame, specializing in deep learning, numerical methods for differential equations, and efficient computational techniques for complex fluids. Enthusiastic about developing innovative mathematical and computational solutions to real-world problems.
+<p class="print-only"><strong>{{ site.author.name }}</strong> &middot; {{ site.author.email }} &middot; {{ site.url | remove: "https://" }}</p>
 
-Download the PDF versions of my [CV]({{ base_path }}/files/CV.pdf){:target="_blank" rel="noopener"} and [résumé]({{ base_path }}/files/Resume.pdf){:target="_blank" rel="noopener"}.
+PhD candidate in Applied and Computational Mathematics at the University of Notre Dame. I work on neural network solvers for partial differential equations, numerical analysis and scientific computing, with applications in complex fluids, fusion plasmas and blood flow.
+
+{% comment %}
+  To offer the full CV as a PDF too, save it as files/CV.pdf and add this inside
+  the div below:
+  <a class="btn btn--inverse" href="{{ base_path }}/files/CV.pdf">Download CV (PDF)</a>
+{% endcomment %}
+<div class="actions"><a class="btn" href="{{ base_path }}/files/Resume.pdf">Download résumé (PDF)</a></div>
+
+<nav class="jump" aria-label="Sections of the CV">
+  <a href="#education">Education</a>
+  <a href="#research-experience">Research experience</a>
+  <a href="#publications">Publications</a>
+  <a href="#skills">Skills</a>
+  <a href="#fellowships-and-awards">Awards</a>
+  <a href="#teaching-and-work-experience">Teaching and work</a>
+  <a href="#talks-and-posters">Talks</a>
+  <a href="#leadership-and-service">Service</a>
+</nav>
 
 ## Education
 
 - <span class="cv-date">2024–present</span> **PhD in Applied and Computational Mathematics**
   - Department of Applied and Computational Mathematics and Statistics (ACMS), University of Notre Dame, Notre Dame, IN, USA
-  - Advisor: Dr. Zhiliang Xu, Professor, ACMS Department
+  - Advisor: [Dr. Zhiliang Xu](https://acms.nd.edu/people/zhiliang-xu/), Professor, ACMS Department
+  - Expected graduation: May 2029
   - GPA: 4.0/4.0
 - <span class="cv-date">2024–2026</span> **MSc in Applied and Computational Mathematics and Statistics**
   - University of Notre Dame, Notre Dame, IN, USA
@@ -26,92 +47,94 @@ Download the PDF versions of my [CV]({{ base_path }}/files/CV.pdf){:target="_bla
   - School of Mathematics, IISER Thiruvananthapuram, Kerala, India
   - CGPA: 8.45/10
 - <span class="cv-date">2019–2022</span> **BSc in Mathematics**
-  - Department of Mathematics, M. P. C. Autonomous College, Odisha, India (valedictorian)
+  - Department of Mathematics, M.&nbsp;P.&nbsp;C. Autonomous College, Odisha, India (valedictorian)
   - CGPA: 9.09/10
+
+## Research experience
+
+- <span class="cv-date">Summer 2026</span> **Summer Research Intern**, IBM Research Ireland, Dublin
+  - Project: [Physics-informed training for TokaMind]({{ base_path }}/project/tokamind) (Plasma Fusion team)
+  - Mentors: A. Pascale, T. Boschi and R. H. Ordonez-Hurtado
+  - Derived and implemented a weak-form (Galerkin) Grad-Shafranov loss for TokaMind, a multi-modal transformer foundation model for tokamak plasma dynamics. It uses only first differences of the magnetic flux and so avoids the second derivatives of the strong form.
+  - Designed physics-aware metrics (self-consistency, operator-space flux error and roughness). They use an independent finite-difference operator, so no model is graded on the discretization it was trained on.
+  - Compared training objectives on six TokaMark reconstruction and forecasting tasks with FAIR-MAST fusion data. Physics-informed training cut operator-space flux error by 46–52% and flux/current consistency error by 47–51% relative to data-only training. Signal-space flux error rose by 4–18%.
+  - Ran weight scans over four loss formulations. The weak-form residual stayed stable at every weight, while the variational energy loss became unbounded below at large weights.
+  - Released both losses as [open source](https://github.com/UKAEA-IBM-STFC-Fusion-FMs/tokamind/tree/dev/grad_shafranov). Co-first author of the resulting NeurIPS 2026 workshop paper.
+- <span class="cv-date">June 2025–present</span> **Graduate Research Assistant**, University of Notre Dame, Notre Dame, IN
+  - Project: [Deep learning for complex fluids]({{ base_path }}/project/project-3)
+  - Advisor: Dr. Zhiliang Xu, Professor, ACMS Department
+  - Developing structure-preserving neural network solvers for partial differential equations in PyTorch, based on the Energetic Variational Approach (EnVarA). Manuscript in preparation.
+  - Built classical solvers for the Cahn-Hilliard equation to benchmark the neural solvers.
+  - Building an open-source PyTorch repository to accompany the paper.
+- <span class="cv-date">Spring 2025</span> **Course project, Numerical Hemodynamics and Uncertainty Quantification**, University of Notre Dame
+  - Project: [Wall shear stress in abdominal aortic aneurysm]({{ base_path }}/project/class_project-1)
+  - Supervisor: Dr. Daniele E. Schiavazzi, Associate Professor, ACMS Department
+  - Solved the time-dependent incompressible Navier-Stokes equations with finite elements in SimVascular to model blood flow.
+  - Computed indicators derived from wall shear stress and compared an aneurysm with a virtually repaired geometry. The article appeared in the *Journal of Data and Societal Endeavors*.
+- <span class="cv-date">January–May 2024</span> **Master's research project**, IISER Thiruvananthapuram, Kerala, India
+  - Project: [Asymptotic preserving scheme for the Euler system]({{ base_path }}/project/project-2)
+  - Advisor: [Dr. K. R. Arun](https://www.iisertvm.ac.in/faculty/arun), School of Mathematics
+  - Developed a semi-implicit finite volume scheme for the barotropic Euler equations with a congestion pressure law. It preserves positivity of the density and energy stability at the discrete level.
+  - Proved entropy stability and the asymptotic preserving property in stiff regimes. Published in *Applied Mathematics and Computation*.
+- <span class="cv-date">Summer 2023</span> **Summer project**, NISER Bhubaneswar, India
+  - Project: [Scalar conservation laws and traffic flow]({{ base_path }}/project/project-1)
+  - Guide: Dr. Anupam Pal Choudhury, School of Mathematics, NISER Bhubaneswar
+  - Studied weak solutions, the Rankine-Hugoniot condition and entropy conditions, with applications to traffic flow and shocks.
+
+## Publications
+
+<ul class="pubs">
+{% for item in site.data.publications %}{% case item.group %}{% when "journal" %}{% assign label = "Journal article" %}{% when "workshop" %}{% assign label = "Workshop paper" %}{% else %}{% assign label = "In preparation" %}{% endcase %}{% include publication.html pub=item label=label %}{% endfor %}
+</ul>
 
 ## Skills
 
-- **Computational and AI methods:** Deep Learning, Physics-Informed Neural Networks, Computational Fluid Dynamics, Numerical Analysis, Finite Element Methods, Finite Volume Methods.
-- **Programming:** Python (PyTorch, SimVascular, NGSolve, SciPy, Pandas), MATLAB, R.
-- **Tools and platforms:** GitHub, Linux, LaTeX, Jupyter Notebooks.
-- **Languages:** English, Hindi, and Odia.
+<dl class="skills skills--rows">
+{% for group in site.data.home.skills %}<div><dt>{{ group.name }}</dt><dd>{{ group.text }}</dd></div>{% endfor %}
+<div><dt>Also</dt><dd>R, LaTeX, Jupyter notebooks</dd></div>
+<div><dt>Languages</dt><dd>English, Hindi and Odia</dd></div>
+</dl>
 
-## Research Experience
+## Fellowships and awards
 
-- <span class="cv-date">Summer 2026</span> **Summer Research Intern**, IBM Research, Dublin, Ireland
-  - Topic: Physics-informed training of TokaMind, a multi-modal transformer foundation model for tokamak plasma dynamics (Plasma Fusion team)
-  - Derived and implemented a weak-form (Galerkin) Grad–Shafranov physics loss. The discretization reduces to a symmetric positive semidefinite edge-flux operator that uses only first differences of the magnetic flux, which avoids the second derivatives the strong form requires.
-  - Designed physics-aware evaluation metrics (GS self-consistency error, operator-space flux error, and roughness deviation). These are computed with an independent finite-difference operator, so models trained with either the strong-form or weak-form loss are scored on a discretization neither loss optimizes.
-  - Ran comparison experiments across six TokaMark reconstruction and forecasting tasks on FAIR-MAST fusion data using IBM's GPU cluster. Physics-informed training cut GS self-consistency and operator-space flux errors by about 50% compared with data-only training, at a modest cost in signal-space NRMSE.
-- <span class="cv-date">June 2025–present</span> **Graduate Research Assistant**, University of Notre Dame, Notre Dame, IN
-  - Topic: [Deep Learning for Complex Fluids]({{ base_path }}/project/project-3)
-  - Advisor: Dr. Zhiliang Xu, Professor, ACMS Department
-  - Architected and implemented an Energetic Variational Deep Neural Network (EVNN) solver with adaptive refinement in PyTorch for generalized diffusion problems.
-  - Ensured model stability and physical consistency by enforcing energy conservation laws directly within the architecture, resulting in more robust and reliable simulations.
-  - Scaling this EVNN framework to model complex, coupled Cahn–Hilliard–Navier–Stokes and high-dimensional fluid dynamic systems to improve training stability.
-- <span class="cv-date">Spring 2025</span> **Class Project, Numerical Hemodynamics and Uncertainty Quantification**, University of Notre Dame
-  - Project: [Impact of hemodynamic parameters on rupture risk in abdominal aortic aneurysm (AAA)]({{ base_path }}/project/class_project-1) ([report](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=xUMkKU8AAAAJ&citation_for_view=xUMkKU8AAAAJ:u-x6o8ySG0sC))
-  - Guide: Dr. Daniele E. Schiavazzi, Associate Professor, ACMS Department
-  - Performed finite element analysis by solving the time-dependent Navier–Stokes equations in SimVascular to model blood flow as an incompressible Newtonian fluid.
-  - Computed and analyzed hemodynamic metrics to assess the vascular flow characteristics and evaluated the rupture risk in AAA models, comparing representative and virtually repaired geometries.
-- <span class="cv-date">Spring 2024</span> **Master's Research Project**, IISER Thiruvananthapuram, Kerala, India
-  - Project: [An Asymptotic-Preserving and Energy-Stable Scheme for the Euler System]({{ base_path }}/project/project-2) ([publication](https://doi.org/10.1016/j.amc.2025.129306))
-  - Guide: Dr. K. R. Arun, School of Mathematics
-  - Developed a semi-implicit finite-volume scheme for the barotropic Euler equations with a congestion pressure law, ensuring positivity of density and energy stability at the discrete level.
-  - Proved entropy stability and asymptotic-preserving properties, ensuring reliability in stiff regimes.
-- <span class="cv-date">Summer 2023</span> **Summer Project**, NISER Bhubaneswar, India
-  - Topic: [Differential Equations]({{ base_path }}/project/project-1)
-  - Guide: Dr. Anupam Pal Choudhury, School of Mathematics, NISER Bhubaneswar
-  - Investigated scalar conservation laws with applications to traffic flow modeling and shockwave dynamics.
-  - Analyzed weak solutions, Rankine–Hugoniot conditions, and entropy criteria to understand discontinuities in flow behavior.
+<ul>
+{% for item in site.data.awards %}<li><span class="cv-date">{{ item.year }}</span> {{ item.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}{% if item.amount %}, {{ item.amount | replace: "USD ", "USD&nbsp;" | replace: "INR ", "INR&nbsp;" }}{% endif %}</li>
+{% endfor %}
+</ul>
 
-## Fellowships and Awards
+## Teaching and work experience
 
-- <span class="cv-date">2026</span> Best Figure Award, *Journal of Data and Societal Endeavors*, USD 250
-- <span class="cv-date">Summer 2026</span> IBM Ireland Graduate Fellowship, University of Notre Dame Dublin, USD 4,500
-- <span class="cv-date">2026</span> Honorable Mention, Best Use of Data and/or Math Modeling Award, University of Notre Dame
-- <span class="cv-date">2026</span> People's Choice Talk Award, Interdisciplinary Graduate Research Symposium, University of Notre Dame, USD 250
-- <span class="cv-date">2025</span> Departmental Award for the highest score in the Applied Mathematics qualifying examination, ACMS Department, University of Notre Dame, USD 500
-- <span class="cv-date">2023–2024</span> NBHM Master's Fellowship, National Board for Higher Mathematics ([NBHM](https://www.imsc.res.in/~nbhm/)), INR 168,000 over two years
-- <span class="cv-date">2022</span> Valedictorian, BSc Mathematics (2019–2022 batch), Maharaja Purna Chandra (MPC) Autonomous College, Odisha, India
-
-## Work Experience
-
-- <span class="cv-date">Aug 2024–present</span> **Teaching Assistant**, University of Notre Dame
-  - Provided instructional support for advanced courses in Applied Mathematics, Statistics, and Data Science; managed grading, held office hours, and delivered lectures when needed. More on the [Teaching]({{ base_path }}/teaching/) page.
-  - **Fall 2026:** Introduction to Applied Mathematics Methods I (ACMS 22550-2, tutorial); Algorithms and Data Structures for Scientific Computing (ACMS 40220)
+- <span class="cv-date">August 2024–present</span> **Teaching Assistant**, University of Notre Dame
+  - Supported nine undergraduate and graduate courses in applied mathematics, statistics and data science. Held office hours, graded and lectured when needed. More on the [Teaching]({{ base_path }}/teaching/) page.
+  - **Fall 2026:** Introduction to Applied Mathematics Methods I (ACMS 22550-2, tutorial section leader); Algorithms and Data Structures for Scientific Computing (ACMS 40220)
   - **Spring 2026:** Scientific Programming (ACMS 40210, ACMS 60210); Introduction to Probability (ACMS 30530)
   - **Fall 2025:** Nonlinear Dynamical Systems (ACMS 60630, ACMS 40630); Numerical Analysis I (ACMS 60690); Probability and Statistics for Data Science (DS 60505)
   - **Spring 2025:** Scientific Programming (ACMS 40210, ACMS 60210); Numerical Analysis (ACMS 40390)
   - **Fall 2024:** Probability and Statistics for Data Science (DS 60505); Introduction to Numerical Analysis (ACMS 20350)
-- <span class="cv-date">Feb 2022–July 2023</span> **Subject Matter Expert in Calculus**, Chegg (online education support)
+- <span class="cv-date">February 2022–July 2023</span> **Subject Matter Expert in Calculus**, Chegg (online education support)
 
-## Talks and Posters
+## Talks and posters
 
 <ul>
 {%- for talk in site.talks reversed %}
   <li>
     <span class="cv-date">{% if talk.event_dates %}{{ talk.event_dates }}{% else %}{{ talk.date | date: '%B %-d, %Y' }}{% endif %}</span>
-    <strong>{{ talk.type }}:</strong> <a href="{{ base_path }}{{ talk.url }}">{{ talk.title }}</a>
-    <br>{{ talk.venue }}, {{ talk.location }}{% if talk.award %} &middot; <em>{{ talk.award }}</em>{% endif %}
+    <strong>{{ talk.type }}:</strong> <a href="{{ base_path }}{{ talk.url }}">{{ talk.title | smartify }}</a>
+    <br>{{ talk.venue }}{% if talk.location %}, {{ talk.location }}{% endif %}{% if talk.award %}<br><strong>{{ talk.award | smartify }}</strong>{% endif %}
   </li>
 {%- endfor %}
 </ul>
 
-## Workshops and Schools
+## Leadership and service
+
+- <span class="cv-date">2026–2027</span> **Social Co-Chair, Graduate Student Government**, University of Notre Dame
+  - Plan social and cultural events for graduate students, secure funding with campus offices and student groups, and lead a volunteer committee. Also review applications for the Conference Presentation Grant.
+- <span class="cv-date">Fall 2025</span> **Graduate Orientation Team**, University of Notre Dame
+  - Mentored incoming graduate students through campus tours and small-group discussions, and connected them with departmental and university resources.
+- <span class="cv-date">2022–2024</span> **Math Club Outreach**, IISER Thiruvananthapuram, India
+  - Designed and led interactive problem-solving workshops for local school students.
+
+## Workshops and schools
 
 - <span class="cv-date">Summer 2022</span> **Mathematics Training and Talent Search Programme (MTTS), Level 1**, IISER Thiruvananthapuram, India
   - Four-week summer school with lectures in analysis and algebra.
-
-## Professional and Social Activities
-
-- <span class="cv-date">2026–2027</span> **Social Co-Chair, Graduate Student Government**, University of Notre Dame
-  - Organize social and cultural events for the graduate student community. Secure event funding through partnerships with campus offices (Graduate School, Grad Life, Student Activities) and student groups, and lead a volunteer committee to plan inclusive, accessible events across departments.
-- <span class="cv-date">Fall 2025</span> **Graduate Orientation Member**, University of Notre Dame
-  - Served on the Graduate Orientation Team, mentoring incoming graduate students during their transition to Notre Dame by leading campus tours, facilitating small-group discussions, and connecting new students with departmental and university resources.
-- <span class="cv-date">2022–2024</span> **Math Club Outreach Member**, IISER Thiruvananthapuram, India
-  - Organized and led mathematical outreach sessions for local school students as part of the IISER Thiruvananthapuram Math Club, designing interactive activities and problem-solving workshops to foster curiosity and engagement with mathematics among young learners.
-
-## Publications
-
-1. K. Arun, A. Krishnamurthy, and [H. Maharna](https://scholar.google.com/citations?user=xUMkKU8AAAAJ&hl=en). An asymptotic preserving and energy stable scheme for the Euler system with congestion constraint. *Applied Mathematics and Computation*, 495:129306, 2025. [doi:10.1016/j.amc.2025.129306](https://doi.org/10.1016/j.amc.2025.129306)
