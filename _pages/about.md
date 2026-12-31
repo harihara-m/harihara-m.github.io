@@ -1,8 +1,8 @@
 ---
 permalink: /
 title: "Harihara Maharna"
-headline: "Machine learning for partial differential equations, with the physics built in"
-description: "Harihara Maharna is a PhD candidate in Applied and Computational Mathematics at the University of Notre Dame. Research in scientific machine learning and numerical methods for partial differential equations."
+headline: "Numerical methods and machine learning for PDEs"
+description: "Harihara Maharna is a PhD candidate in Applied and Computational Mathematics at the University of Notre Dame, working on numerical methods and machine learning for partial differential equations."
 layout: home
 author_profile: true
 redirect_from:
